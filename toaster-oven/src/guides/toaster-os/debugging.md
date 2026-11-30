@@ -71,5 +71,5 @@ To fix:
 
 - Check and resolder the pins for the problem panels
 
-**REMEMBER**: You may have multiple problems with your panels! It's worth having spare panels.\
+**REMEMBER**: You may have multiple problems with your panels! It's worth having spare panels.
 
