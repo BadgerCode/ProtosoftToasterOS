@@ -13,11 +13,11 @@ const repoUrl = 'https://github.com/BadgerCode/ProtosoftToasterOS'
 const features = [
   {
     title: 'Face rendering',
-    description: 'Renders eyes, nose and mouth on each side of the face.',
+    description: 'Eyes, nose & mouth in whatever order you want to wire them.',
   },
   {
     title: 'Expressions',
-    description: 'Multiple expressions, with simple animations and blinking support.',
+    description: 'Many expressions, with an editor to make more. Supports blinking and even simple animations!',
   },
   {
     title: 'Improved MAX7219 support',
@@ -26,7 +26,7 @@ const features = [
   },
   {
     title: 'Remote control',
-    description: 'Switch expressions and behaviour using a remote control.',
+    description: 'Change expression whenever you want, adjust brightness, toggle booping & more from within your paw.',
   },
   {
     title: 'Side panel lights',
@@ -35,7 +35,7 @@ const features = [
   {
     title: 'Boop detection',
     description:
-      'Detects nose boops with an IR sensor, showing different expressions for consecutive boops.',
+      'Detect nose boops and show different expressions depending on the number of boops. Show hearts for face rubs.',
   },
 ]
 
@@ -139,26 +139,47 @@ onBeforeUnmount(() => {
     </div>
 
     <!-- About -->
-    <div class="mt-20 max-w-prose space-y-3 text-slate-300">
-      <h2 class="text-2xl font-bold text-white">What is Toaster OS?</h2>
-      <p>
-        Toaster OS is software for protogens using MAX7219 8x8 LED panels, on an Arduino Nano Every
-        or ESP32 microcontroller. It draws the face, switches between expressions, and runs extras
-        like side lights, a boop sensor and a remote control.
-      </p>
-      <p>
-        Toaster Oven, this website, lets you lay out your panels, draw your expressions and choose
-        your features. Then you download the files and upload them to your microcontroller. The
-        <RouterLink to="/guides" class="text-accent hover:underline">guides</RouterLink> take you
-        through it, from wiring to your first upload.
-      </p>
+    <div class="mt-20 mb-20 grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <div class="max-w-prose space-y-3 text-slate-300">
+        <h2 class="text-2xl font-bold text-white">What is Toaster OS?</h2>
+        <p>
+          Toaster OS is software for protogens using <strong>MAX7219 8x8 LED panels</strong>, on an
+          <strong>Arduino Nano Every or ESP32</strong> microcontroller.
+        </p>
+        <p>
+          It draws the face, switches between expressions, and runs extras like side lights, a boop
+          sensor and a remote control.
+        </p>
+        <h2 class="text-2xl font-bold text-white mt-8">What is Toaster Oven?</h2>
+        <p>
+          Toaster Oven (this website!) is used to easily configure your protogen's features AND
+          customise the facial expressions!
+        </p>
+        <p>
+          The <RouterLink to="/guides" class="text-accent hover:underline">guides</RouterLink> walk you through wiring up the electronics and getting the code working!
+        </p>
+      </div>
+
+      <figure>
+        <img
+          src="@/assets/protogen_head.jpg"
+          alt="A protogen head running Toaster OS, with its visor cover removed and the LED panels lit up"
+          width="1600"
+          height="900"
+          loading="lazy"
+          class="h-auto w-full rounded-3xl border border-border"
+        />
+        <figcaption class="mt-2 text-center text-sm text-slate-500">
+          The inner workings of a protogen! Scary 😱
+        </figcaption>
+      </figure>
     </div>
 
     <!-- Features -->
     <div class="mt-12">
       <h2 class="text-2xl font-bold text-white">Features</h2>
       <p class="mt-1 text-slate-400">
-        Features are configurable and can be disabled if you lack the hardware.
+        Some of the cool things your protogen can do :3
       </p>
 
       <dl class="mt-6 grid gap-x-12 sm:grid-cols-2">
