@@ -56,7 +56,8 @@ onBeforeUnmount(() => clearTimeout(copyMessageTimer))
 
 async function copyHeadingLink(hash: string) {
   // Also put it in the address bar, so it can be copied from there if copying isn't allowed
-  router.replace({ hash })
+  // With the path given, rather than rebuilt from the slug param, which would encode its / as %2F
+  router.replace({ path: route.path, hash })
   const url = `${window.location.origin}${route.path}${hash}`
   try {
     await navigator.clipboard.writeText(url)
