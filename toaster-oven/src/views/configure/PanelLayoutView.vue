@@ -98,6 +98,10 @@ function movePanel(connection: FaceLEDConnection, index: number, offset: number)
   const [panel] = connection.panels.splice(index, 1)
   connection.panels.splice(target, 0, panel!)
 }
+
+function reversePanels(connection: FaceLEDConnection) {
+  connection.panels.reverse()
+}
 </script>
 
 <template>
@@ -305,9 +309,19 @@ function movePanel(connection: FaceLEDConnection, index: number, offset: number)
           No panels on this connection yet.
         </p>
 
-        <button type="button" class="btn btn-secondary mt-3" @click="addPanel(connection)">
-          + Add panel
-        </button>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <button type="button" class="btn btn-secondary" @click="addPanel(connection)">
+            + Add panel
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            :disabled="connection.panels.length < 2"
+            @click="reversePanels(connection)"
+          >
+            Reverse order
+          </button>
+        </div>
       </div>
     </SettingsCard>
 
