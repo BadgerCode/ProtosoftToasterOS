@@ -19,7 +19,7 @@ private:
 
   // Output
   static const int OutputNumLEDs = 2;
-  CRGB OutputLEDData[OutputNumLEDs];
+  LEDStripRender* OutputLEDs = NULL;
 
 public:
   // The combo pressed this loop, like "DC", for custom features. Empty if no combo was finished this loop
@@ -38,7 +38,9 @@ public:
     pinMode(ProtoConfig.PinRemoteButtonD, INPUT);
 
     if (ProtoConfig.EnableRemoteControlOutputLEDs) {
-      FastLED.addLeds<NEOPIXEL, PIN_REMOTECONTROL_OUTPUT>(OutputLEDData, OutputNumLEDs);
+      OutputLEDs = new LEDStripRender(PIN_REMOTECONTROL_OUTPUT, OutputNumLEDs);
+      OutputLEDs->MatchFaceBrightness = false;  // Kept dim instead, see SetOutputLED
+      OutputLEDs->Initialise();
     }
   }
 
@@ -82,22 +84,20 @@ public:
     if (ProtoConfig.EnableRemoteControlOutputLEDs) {
       // Show the pressed button
       if (PressedButtons[0] != 0) {
-        OutputLEDData[0] = ButtonToColour(PressedButtons[1]);
-        OutputLEDData[1] = ButtonToColour(PressedButtons[0]);
+        SetOutputLED(0, ButtonToColour(PressedButtons[1]));
+        SetOutputLED(1, ButtonToColour(PressedButtons[0]));
       }
       // Show boop status
       else if (BoopState->ShouldShowBoopExpression()) {
-        OutputLEDData[0] = CRGB::Blue;  //CHSV(180, 255, 255);
-        OutputLEDData[1] = CRGB::Blue;  //CHSV(180, 255, 255);
+        SetOutputLED(0, CRGB::Blue);
+        SetOutputLED(1, CRGB::Blue);
       }
       // Show expression
       else {
         // Reverse order, first LED should be the sub-expression
-        OutputLEDData[0] = ButtonToColour(CurrentExpressionPressedButtons[1]);
-        OutputLEDData[1] = ButtonToColour(CurrentExpressionPressedButtons[0]);
+        SetOutputLED(0, ButtonToColour(CurrentExpressionPressedButtons[1]));
+        SetOutputLED(1, ButtonToColour(CurrentExpressionPressedButtons[0]));
       }
-
-      fadeToBlackBy(&OutputLEDData[0], 2, 250);
     }
   }
 
@@ -124,6 +124,11 @@ private:
   void RecordSelectedExpression() {
     CurrentExpressionPressedButtons[0] = PressedButtons[0];
     CurrentExpressionPressedButtons[1] = PressedButtons[1];
+  }
+
+  // The remote's lights are kept very dim, so they don't dazzle
+  void SetOutputLED(int index, CRGB colour) {
+    OutputLEDs->SetLED(index, colour.fadeToBlackBy(250));
   }
 
   CHSV ButtonToColour(int button) {

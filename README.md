@@ -41,7 +41,7 @@ Use [Toaster Oven](https://toaster.badgercode.co.uk/configure) to configure your
 
 ## Dependencies
 
-- [FastLED](https://fastled.io/) (not included; installed via Arduino IDE)
+- [Adafruit NeoPixel](https://github.com/adafruit/Adafruit_NeoPixel) (not included; installed via Arduino IDE)
 
 
 <br><br><br>

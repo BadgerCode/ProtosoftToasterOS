@@ -92,7 +92,7 @@ Everything runs on 5V.
         2. Paste `https://espressif.github.io/arduino-esp32/package_esp32_index.json` into **Additional boards manager URLs** and press OK
         3. Open **Tools → Board → Boards Manager**
         4. Search for **esp32 by Espressif Systems** and install it
-3. Open **Tools → Manage Libraries**, search for **FastLED** and install it. Toaster OS uses it for the side lights and the remote's lights.
+3. Open **Tools → Manage Libraries**, search for **Adafruit NeoPixel** and install it. Toaster OS uses it for the side lights and the remote's lights.
 
 New to Arduino? The [Arduino getting started guide](https://docs.arduino.cc/learn/starting-guide/getting-started-arduino#a-typical-workflow) explains the basics.
 

@@ -148,7 +148,6 @@ public:
     }
 
     faceRenderer->ProcessRenderQueue();
-    if (ProtoConfig.EnableSideLEDs) ledStripRenderer->Render();
     return true;
   }
 

@@ -48,7 +48,7 @@ export function generateConfigHeader(face: FaceConfig, features: FeatureConfig):
   const f = features
 
   return `// CONSTANT CONFIG
-// PINS: LED STRIPS (have to be constant)
+// PINS: LED STRIPS
 #define PIN_LEFT_LEDSTRIP_DATA ${f.pinLeftLEDStripData}
 #define PIN_RIGHT_LEDSTRIP_DATA ${f.pinRightLEDStripData}
 #define LEDSTRIP_NUM_LEDS ${f.ledStripNumLEDs}

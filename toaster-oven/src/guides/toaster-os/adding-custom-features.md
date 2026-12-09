@@ -256,7 +256,7 @@ public:
 ```
 
 - `SetAllLEDs()` sets every LED, and `SetLED()` sets one, counting from 0. Both strips always show the same thing.
-- Colours are [FastLED](https://fastled.io) colours: a name like `CRGB::White`, red, green and blue like `CRGB(255, 0, 128)`, or hue, saturation and brightness like `CHSV(160, 255, 255)`.
+- Colours work like [FastLED](https://fastled.io) colours: a name like `CRGB::White`, red, green and blue like `CRGB(255, 0, 128)`, or hue, saturation and brightness like `CHSV(160, 255, 255)`.
 - The side lights match the face's brightness automatically.
 - You can read any of the settings from Toaster Oven with `ProtoConfig`, like `ProtoConfig.SideLEDColourA` here. Read them, but leave changing them to Toaster Oven.
 

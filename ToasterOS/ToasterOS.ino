@@ -1,5 +1,6 @@
 // Imports
-#include <FastLED.h>
+#include <Adafruit_NeoPixel.h>
+#include "LEDColour.h"
 #include "Version.h"
 #include "MAX7219Control.h"
 #include "Utils.h"
@@ -23,7 +24,8 @@
 FaceRender* ProtoFaceRenderer = new FaceRender(new FaceConfig());
 
 // LED Strips
-LEDStripRender* LEDStripRenderer = new LEDStripRender();
+// Side lights: the left and right strips always show the same thing
+LEDStripRender* LEDStripRenderer = new LEDStripRender(PIN_LEFT_LEDSTRIP_DATA, LEDSTRIP_NUM_LEDS, PIN_RIGHT_LEDSTRIP_DATA);
 
 // State managers
 BoopStateHandler* BoopState = new BoopStateHandler(ProtoConfig.PinAnalogBoopSensor);
@@ -138,7 +140,7 @@ void loop() {
   }
 
   // Send out any LED strip updates
-  LEDStripRender::Render();
+  LEDStripRender::RenderAll();
 
 
   // Debug print code
