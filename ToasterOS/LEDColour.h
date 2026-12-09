@@ -131,13 +131,45 @@ private:
 };
 
 
-// Mix two colours. amountOfB: 0 is all a, 255 is all b
-CRGB blend(const CRGB& a, const CRGB& b, uint8_t amountOfB) {
-  uint8_t amountOfA = 255 - amountOfB;
-  return CRGB(
-    ((uint16_t)a.r * amountOfA + (uint16_t)b.r * amountOfB + 127) / 255,
-    ((uint16_t)a.g * amountOfA + (uint16_t)b.g * amountOfB + 127) / 255,
-    ((uint16_t)a.b * amountOfA + (uint16_t)b.b * amountOfB + 127) / 255);
+// Where a colour is on the colour wheel, from 0 to 1535 (6 x 256): 0 is red, 512 green, 1024 blue
+// -1 for greys, white and black, which have no colour of their own
+int16_t ColourHue(const CRGB& colour) {
+  uint8_t highest = max(colour.r, max(colour.g, colour.b));
+  uint8_t lowest = min(colour.r, min(colour.g, colour.b));
+  int32_t range = highest - lowest;
+  if (range < 16) return -1;
+
+  int32_t hue;
+  if (highest == colour.r) hue = ((int32_t)colour.g - colour.b) * 256 / range;
+  else if (highest == colour.g) hue = 512 + ((int32_t)colour.b - colour.r) * 256 / range;
+  else hue = 1024 + ((int32_t)colour.r - colour.g) * 256 / range;
+
+  if (hue < 0) hue += 1536;
+  return hue;
+}
+
+// Fade between two colours. amountOfB: 0 is all a, 255 is all b
+// Shades of the same colour (e.g. dark and bright blue) mix directly
+// Different colours (e.g. yellow and purple) dim the first to dark, then brighten the second,
+// because mixing them directly shows odd colours in between, like white
+CRGB fadeBetween(CRGB a, CRGB b, uint8_t amountOfB) {
+  // How far apart the colours are on the colour wheel. 128 is 30 degrees
+  int16_t hueA = ColourHue(a);
+  int16_t hueB = ColourHue(b);
+  int16_t hueDifference = abs(hueA - hueB);
+  if (hueDifference > 768) hueDifference = 1536 - hueDifference;
+  bool similarColours = hueA == -1 || hueB == -1 || hueDifference <= 128;
+
+  if (similarColours) {
+    uint8_t amountOfA = 255 - amountOfB;
+    return CRGB(
+      ((uint16_t)a.r * amountOfA + (uint16_t)b.r * amountOfB + 127) / 255,
+      ((uint16_t)a.g * amountOfA + (uint16_t)b.g * amountOfB + 127) / 255,
+      ((uint16_t)a.b * amountOfA + (uint16_t)b.b * amountOfB + 127) / 255);
+  }
+
+  if (amountOfB < 128) return a.fadeToBlackBy(amountOfB * 2);
+  return b.fadeToBlackBy((255 - amountOfB) * 2);
 }
 
 // Dim several LEDs at once. 0 leaves them as they are, 255 turns them off

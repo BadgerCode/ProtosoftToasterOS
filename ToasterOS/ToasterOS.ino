@@ -132,7 +132,7 @@ void loop() {
         }
 
         uint8_t amountOfColourB = SideLEDFadeStep * 255 / SideLEDFadeSteps;
-        LEDStripRenderer->SetAllLEDs(blend(CRGB(ProtoConfig.SideLEDColourA), CRGB(ProtoConfig.SideLEDColourB), amountOfColourB));
+        LEDStripRenderer->SetAllLEDs(fadeBetween(CRGB(ProtoConfig.SideLEDColourA), CRGB(ProtoConfig.SideLEDColourB), amountOfColourB));
       }
 
       NextLEDStripUpdate = curTime + 15;
